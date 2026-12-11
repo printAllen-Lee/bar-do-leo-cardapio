@@ -1,0 +1,82 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap');
+
+/*
+ * Estilos globais.
+ * As cores abaixo são "tokens": o resto do app usa nomes como bg-primary ou
+ * text-brasil-green (definidos em tailwind.config.ts) em vez de cores fixas.
+ * Para mudar a identidade visual, edite apenas estes valores.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 15% 10%;
+    --foreground: 40 20% 90%;
+
+    --card: 220 12% 14%;
+    --card-foreground: 40 20% 90%;
+
+    --popover: 220 12% 14%;
+    --popover-foreground: 40 20% 90%;
+
+    --primary: 32 95% 55%;
+    --primary-foreground: 220 15% 8%;
+
+    --secondary: 220 10% 20%;
+    --secondary-foreground: 40 20% 85%;
+
+    --muted: 220 10% 18%;
+    --muted-foreground: 220 10% 55%;
+
+    --accent: 20 80% 50%;
+    --accent-foreground: 40 20% 95%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 220 10% 22%;
+    --input: 220 10% 22%;
+    --ring: 32 95% 55%;
+
+    --radius: 0.75rem;
+
+
+    /* Cores do cardápio "físico" */
+    --menu-red: 0 75% 42%;
+    --menu-white: 40 20% 97%;
+    --menu-dark: 220 15% 12%;
+
+    --brasil-green: 145 63% 32%;
+    --brasil-yellow: 51 100% 50%;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient-amber {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(32, 95%, 55%), hsl(20, 80%, 50%));
+  }
+
+  .glass-card {
+    @apply bg-card/80 backdrop-blur-sm border border-border/50;
+  }
+}

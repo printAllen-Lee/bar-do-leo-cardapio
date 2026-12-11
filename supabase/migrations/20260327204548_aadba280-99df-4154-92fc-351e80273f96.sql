@@ -1,0 +1,2 @@
+ALTER TABLE menu_items DROP CONSTRAINT menu_items_category_check;
+ALTER TABLE menu_items ADD CONSTRAINT menu_items_category_check CHECK (category = ANY (ARRAY['Chopp', 'Cerveja 600ml', 'Latas/Long Neck', 'Whisky', 'Caipirinhas', 'Caipiroscas', 'Caipilé', 'Diversos', 'Tira Gosto', 'Pastéis', 'Bolinhos', 'Caldos', 'Domingos', 'GIN', 'Destilados', 'Não Alcoólicas']));
